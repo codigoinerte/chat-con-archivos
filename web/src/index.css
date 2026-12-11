@@ -1,0 +1,156 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --animate-orb-float: orb-float 6s ease-in-out infinite;
+  --animate-orb-breathe: orb-breathe 1.8s ease-in-out infinite;
+  --animate-orb-spin: orb-spin 2.4s linear infinite;
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-rise: rise 0.35s ease-out both;
+}
+
+/* Tema claro neutro, con acento índigo/violeta como el diseño de referencia */
+:root {
+  --radius: 0.75rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.18 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0 0);
+  --primary: oklch(0.2 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.2 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.55 0.01 270);
+  --accent: oklch(0.965 0.005 270);
+  --accent-foreground: oklch(0.2 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0.003 270);
+  --input: oklch(0.922 0.003 270);
+  --ring: oklch(0.7 0.1 275);
+  --sidebar: oklch(1 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-neutral-200/70 font-sans text-foreground antialiased;
+  }
+}
+
+/* ---------- Esfera ("orb") del asistente ---------- */
+.orb {
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.85), transparent 38%),
+    radial-gradient(circle at 70% 75%, #a78bfa, transparent 60%),
+    linear-gradient(145deg, #818cf8 10%, #6366f1 55%, #8b5cf6 100%);
+  box-shadow:
+    inset -6px -8px 16px rgb(79 70 229 / 0.35),
+    inset 4px 6px 12px rgb(255 255 255 / 0.45),
+    0 12px 40px -8px rgb(129 140 248 / 0.55);
+}
+
+/* Loader: la esfera "respira" y un destello gira alrededor */
+.orb-loader {
+  position: relative;
+  isolation: isolate;
+}
+.orb-loader::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  background: conic-gradient(from 0deg, transparent 0 60%, rgb(129 140 248 / 0.85) 85%, transparent 100%);
+  filter: blur(3px);
+  animation: var(--animate-orb-spin);
+  z-index: -1;
+}
+.orb-loader::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  background: white;
+  z-index: -1;
+  opacity: 0;
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, oklch(0.55 0.01 270) 0%, oklch(0.2 0 0) 45%, oklch(0.55 0.01 270) 90%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-shimmer);
+}
+
+.shimmer-line {
+  background: linear-gradient(90deg, oklch(0.95 0 0) 25%, oklch(0.985 0 0) 50%, oklch(0.95 0 0) 75%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+@keyframes orb-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes orb-breathe {
+  0%, 100% { transform: scale(0.92); }
+  50% { transform: scale(1.06); }
+}
+@keyframes orb-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-loader::before,
+  .shimmer-text,
+  .shimmer-line {
+    animation: none;
+  }
+}
